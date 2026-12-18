@@ -1,0 +1,13 @@
+{
+  "name": "luxury-perfume-store-cloudflare",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Luxury perfume store for Cloudflare Pages + Pages Functions + D1",
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning scripts/dev-server.mjs",
+    "seed:generate": "node scripts/make-seed.mjs",
+    "d1:init:remote": "wrangler d1 execute perfume-db --remote --file=schema.sql && wrangler d1 execute perfume-db --remote --file=seed.sql && wrangler d1 execute perfume-db --remote --file=locations.sql",
+    "deploy": "wrangler pages deploy public --project-name=perfume-store",
+    "test": "node --disable-warning=ExperimentalWarning tests/run.mjs"
+  }
+}
